@@ -382,7 +382,14 @@ Tout est sous le préfixe **`wt2-`** dans `localStorage` : `wt2-programs`,
 `wt2-journal` (notes de séance), `wt2-muscles`, `wt2-goals`, `wt2-links`, `wt2-blocks` (blocs du coach), `wt2-badges-seen`, `wt2-live-session` (séance en cours).
 Les deux apps partagent l'origine `emilerioux.github.io`, donc ce préfixe est
 ce qui garantit qu'on n'écrase jamais l'ancienne. Les photos vivent dans une
-base IndexedDB séparée (`reps-photos`).
+base IndexedDB séparée (`reps-photos`). Chaque photo : `{ id, date, createdAt,
+dataUrl, pose, pts }` — `pose` = `face` | `profil` | `dos`, `pts` = deux repères
+touchés à la main (les yeux en face, l'œil et l'épaule de profil, les deux épaules
+de dos), en fractions de l'image. **Comparer** (Progrès → Photos) superpose les
+photos d'une même pose par une similitude (rotation + échelle + translation) qui
+envoie leurs deux repères sur ceux de la photo de référence : défilement dans le
+temps, curseur avant/après, côte à côte (pincer pour zoomer les deux ensemble).
+Les photos ne font pas partie de l'export JSON.
 
 Les préférences d'affichage (`wt2-theme`, `wt2-accent`) vivent **hors** de cet
 ensemble : « Tout effacer » vide l'entraînement, pas l'apparence.
@@ -426,6 +433,7 @@ js/chart.js     graphiques SVG mono-série avec viseur et infobulle
 js/fiche.js     la fiche d'exercice commune : − / + tapables, « partout »
 js/session.js   l'écran de séance
 js/views.js     les quatre onglets, navigation, feuilles, sélecteurs
+js/photos.js    fiche photo, repères (loupe), comparer les photos
 js/app.js       amorçage et câblage
 icons/icon.svg  la source de l'icône — les PNG en sont des rendus
 ```

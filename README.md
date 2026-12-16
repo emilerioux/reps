@@ -179,6 +179,33 @@ recréé.
   ne sont jamais écrasés. Livrés : « Muscles oubliés » (2026-10-02), « Bras » (2026-10-04), « Dos & Pecs » (2026-10-12),
   puis le **Bloc 1 « Fondations 5 jours »** du coach (2026-11-02 : Push, Pull, Legs, Upper, Lower, 6 semaines), puis le **Bloc 2 « Tempo et mobilité »** (2026-12-11 : Upper A, Lower A, Mobilité + pieds, Upper B, Lower B, 8 semaines, tout au tempo) et sa séance bonus hors rotation « Bonus : épaules, bras, abdos » (2026-12-12).
 
+## La minuterie de repos
+
+Valider une série lance un compte à rebours, posé au-dessus du bouton
+(`js/rest.js`) : **2 min** sur un gros mouvement (press, squat, RDL,
+row, tirage…), **90 s** sur un accessoire ou à la fin d'un tour de
+superset — jamais entre A1 et A2 —, **45 s** dans un programme de
+mobilité. « +30 s » et « Passer » l'ajustent ; la ligne du dessous dit
+ce qui vient ensuite. Une séance reprise garde son repos en cours.
+
+**La notif de fin arrive même téléphone barré.** Une PWA iPhone est
+gelée dès qu'on quitte l'écran : aucun minuteur local ne peut sonner.
+À chaque pause, l'app confie donc l'heure de fin au Worker Cloudflare
+`workouts-repos` (dossier `worker/`, compte Cloudflare du Gmail,
+https://workouts-repos.emilerioux-matchs.workers.dev). Un Durable Object
+par appareil pose une alarme à la seconde et envoie la notif Web Push
+(même code WebCrypto que l'app Rappels). Une nouvelle pause remplace la
+précédente, « Passer » l'annule. Les notifs s'activent une fois avec la
+cloche de la pastille, **depuis l'icône d'écran d'accueil**. Clés VAPID :
+la publique est dans `js/rest.js`, la privée en secret du Worker
+(`wrangler secret put VAPID_PRIVATE`). Sans notifs, un bip prend le
+relais quand l'app est à l'écran.
+
+**Repère de l'heure** : l'en-tête de la séance affiche, après 3 séries,
+la fin estimée au rythme réel (« fin ≈ 52 min »). Elle passe en orange
+au-delà d'une heure (le maximum d'Emile), avec un conseil une seule
+fois : raccourcir les repos ou passer un accessoire.
+
 ## Les blocs du coach
 
 Tous les 6 à 8 semaines, Claude (skill `/coach`, dans `.claude/skills/coach/`)
@@ -432,6 +459,8 @@ js/data.js      modèle, stockage wt2-, import/export, photos
 js/chart.js     graphiques SVG mono-série avec viseur et infobulle
 js/fiche.js     la fiche d'exercice commune : − / + tapables, « partout »
 js/session.js   l'écran de séance
+js/rest.js      minuterie de repos, notif de fin, repère de l'heure
+worker/         Worker Cloudflare « workouts-repos » : envoie la notif de fin de repos
 js/views.js     les quatre onglets, navigation, feuilles, sélecteurs
 js/photos.js    fiche photo, repères (loupe), comparer les photos
 js/app.js       amorçage et câblage
@@ -460,4 +489,4 @@ et rajouter l'app à l'écran d'accueil.
 
 ## Pas encore fait
 
-Minuterie de repos entre les séries.
+Rien en attente pour l'instant.
